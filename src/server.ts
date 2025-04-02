@@ -61,6 +61,7 @@ app.use("/dashboard",
   ensureIsAdmin,
   require("./routes/dashboard")
 );
+app.use("/push", require("./routes/push"));
 
 app.use(errorHandler);
 

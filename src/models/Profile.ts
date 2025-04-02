@@ -17,7 +17,7 @@ Profile.init({
 }, {
     sequelize,
     tableName: 'profile',
-})
+});
 
 Profile.belongsTo(User, {
     foreignKey: 'userId',
