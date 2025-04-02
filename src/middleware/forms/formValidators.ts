@@ -16,3 +16,15 @@ export const registerPageValidators = [
         return true;
     }),
 ];
+
+
+export const passwordResetValidators = [
+    body("oldPassword").notEmpty().isLength({min:6}).withMessage("Must enter old password"),
+    body("newPassword").notEmpty().isLength({min:6}).withMessage("Must enter old password"),
+    body("newPasswordConfirm").notEmpty().custom((value, { req }) => {
+        if ( value !== req.body.password ){
+            throw new Error("Passwords must match.");
+        }
+        return true;
+    })
+]

@@ -43,6 +43,7 @@ app.use(loggingMiddleware);
 app.use(getFlashedMessages);
 app.use((req, res, next)=>{
   res.locals.user = req.user;
+  res.locals.path = req.path;
   next();
 });
 app.use("/", require("./routes/index"));
@@ -64,18 +65,18 @@ app.use("/dashboard",
 app.use(errorHandler);
 
 const startServer = async () => {
-    try {
-      await sequelize.authenticate();
-      console.log("Database connected.");
-  
-      // Sync all models (Use { force: true } to drop & recreate tables)
-      await sequelize.sync();
-      console.log("Database synchronized.");
+  try {
+    await sequelize.authenticate();
+    console.log("Database connected.");
 
-      app.listen(3000, () => console.log("Server running on port 3000"));
-    } catch (error) {
-      console.error("Database connection error:", error);
-    }
+    // Sync all models (Use { force: true } to drop & recreate tables)
+    await sequelize.sync();
+    console.log("Database synchronized.");
+
+    app.listen(3000, () => console.log("Server running on port 3000"));
+  } catch (error) {
+    console.error("Database connection error:", error);
+  }
 };
   
 startServer();

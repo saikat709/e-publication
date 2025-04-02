@@ -1,6 +1,10 @@
 import { Request, Response, NextFunction } from "express";
 import { validationResult } from "express-validator";
-import { loginPageValidators, registerPageValidators } from "./formValidators";
+import { 
+    loginPageValidators, 
+    passwordResetValidators, 
+    registerPageValidators 
+} from "./formValidators";
 
 
 const validate = ( viewName: string) => {
@@ -25,6 +29,6 @@ const validate = ( viewName: string) => {
     }
 };
 
-
-export const validLoginRequest    = [ ...loginPageValidators,    validate('login')];
-export const validRegisterRequest = [ ...registerPageValidators, validate('register')];
+export const validLoginRequest    = [ ...loginPageValidators,     validate('login')];
+export const validRegisterRequest = [ ...registerPageValidators,  validate('register')];
+export const passwordResetRequest = [ ...passwordResetValidators, validate('resetPassword')];

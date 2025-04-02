@@ -1,4 +1,9 @@
 <%- include("layout/header")  %>
 
+<div class="container">
+    <h1> Forget password? </h1>
+    <h3> We will send a OTP to your email: <%= user?.email.substr(0, 3) %> </h1>
+    <a class="btn btn-primary" href="/auth/send-otp">Send OTP</a>
+</div>
 
 <%- include("layout/footer")  %>

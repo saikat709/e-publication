@@ -1,10 +1,13 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
+import { type } from "os";
+import User from "./User";
 
 class OTP extends Model {
     public id!: number;
     public value!: number;
     public createdOn!: Date;
+    public forgot!: boolean;
 }
 
 OTP.init(
@@ -24,6 +27,11 @@ OTP.init(
         createdOn: {
             type: DataTypes.DATE,
             defaultValue: new Date(),
+        },
+        isValid: {
+            type: DataTypes.BOOLEAN,
+            allowNull: false,
+            defaultValue: true,
         }
     },
     {
@@ -31,5 +39,10 @@ OTP.init(
         tableName: 'otp',
     }
 );
+
+OTP.belongsTo(User, {
+    foreignKey: "userId",
+    as: "user",
+});
 
 export default OTP;

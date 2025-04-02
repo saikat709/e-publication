@@ -3,6 +3,7 @@ import passport from 'passport';
 import { validLoginRequest, validRegisterRequest } from '../middleware/forms/validateForms';
 import User   from '../models/User';
 import bcrypt from "bcryptjs";
+import ensureAuthenticated from '../middleware/ensureAuthenticated';
 
 const router: Router = Router();
 
@@ -50,13 +51,13 @@ router.get("/login",( req: Request, res: Response )=>{
 router.post("/login",(req: Request, res: Response, next: NextFunction )=>{
     req.flash("formData", req.body);
     next();
-    
+
 }, validLoginRequest, passport.authenticate("local", {
         // successRedirect: "/auth/login-success",
         failureRedirect: "/auth/login",
         failureFlash: true, 
 
-}), (req: Request, res: Response, next: NextFunction) => {    
+}), ( req: Request, res: Response, next: NextFunction ) => {    
         req.flash("formData", req.body);
         req.flash("success", "Successfully logged in");
         return res.redirect("/dashboard");
@@ -67,18 +68,52 @@ router.post("/google", passport.authenticate("google", {
     scope: ["profile", "email"]
 }));
 
+
 router.get("/google/callback", passport.authenticate("google", {
-    //successRedirect: "/dashboard",
+    // successRedirect: "/dashboard",
     failureRedirect: "/",
     failureFlash: true,
-}),( req: Request, res: Response, next: NextFunction )=>{
+}),( req: Request, res: Response, next: NextFunction ) => {
     req.flash("success", "Successfully logged in");
     return res.redirect("/dashboard");
 });
 
 
-router.get("/logout", (req: Request, res: Response)=>{
-    req.logOut(() => res.redirect('/'))
+router.get("/logout", (req: Request, res: Response) => {
+    req.logOut(() => res.redirect('/'));
+});
+
+
+router.get("/forgot-password", ensureAuthenticated, (req, res) => {
+    res.render("sendOtpConfirm.");
+});
+
+
+router.get("/send-otp", ensureAuthenticated, (req, res) => {
+    // TODO: Send OTP
+    res.render("otp", {
+        error: null,
+    });
+});
+
+
+router.post("verify-otp", ensureAuthenticated, (req, res)=>{
+    const { otp } = req.body;
+    // is otp is verified
+    res.render("resetPassword", {
+        errors: {},
+        formData: req.body,
+    });
+    // else 
+    res.redirect('/auth/send-otp')
+});
+
+
+router.post("/reset", ensureAuthenticated, (req, res) => {
+    res.render("resetPassword", {
+        errors: {},
+        formData: req.body,
+    });
 });
 
 // export default router;

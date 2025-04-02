@@ -1,4 +1,13 @@
 <%- include("layout/header")  %>
-
+    <div class="container">
+        <form class="form form-control" action="/auth/verify-otp" method="post">
+            <h2 class="text-center">OTP Confirmation</h2>
+            <h4 class="text-center">Please check your email for the otp.</h3>
+            <div class="mb-3 text-center">
+                <input type="number" name="otp" class="form-control" placeholder="Enter otp">
+            </div>
+            <button class="form-control btn btn-primary"> Submit </button>
+        </form>
+    </div>
 
 <%- include("layout/footer")  %>

@@ -1,6 +1,8 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
 import Profile from "./Profile";
+import OTP from "./OTP";
+
 
 class User extends Model {
   public id!: number;
@@ -61,5 +63,10 @@ User.hasOne(Profile, {
   foreignKey: 'profileId',
   as: "profile"
 });
+
+User.hasMany(OTP, {
+  foreignKey: "userId",
+  as: "otps",
+})
 
 export default User;
