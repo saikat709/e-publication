@@ -1,8 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
-import Profile from "./Profile";
-import OTP from "./OTP";
-
+import { ROLES } from "../utils/constants";
 
 class User extends Model {
   public id!: number;
@@ -41,7 +39,7 @@ User.init(
         allowNull: true,
     },
     role: {
-      type: DataTypes.ENUM("author", "reader", "admin"),
+      type: DataTypes.ENUM(...ROLES),
       allowNull: false,
       defaultValue: "reader",
     },
@@ -55,18 +53,9 @@ User.init(
     sequelize,
     tableName: "users",
     modelName: "User",
+    timestamps: true,
   }
 );
 
-
-User.hasOne(Profile, {
-  foreignKey: 'profileId',
-  as: "profile"
-});
-
-User.hasMany(OTP, {
-  foreignKey: "userId",
-  as: "otps",
-})
 
 export default User;

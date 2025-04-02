@@ -22,13 +22,12 @@ const validate = ( viewName: string) => {
                     [Object(err)?.path]: err?.msg,
                 }
             });
-            // console.log("ERRORS", errors, formData);
             return res.status(400).render(viewName, { formData, errors });
         }
         next();
     }
 };
 
-export const validLoginRequest    = [ ...loginPageValidators,     validate('login')];
-export const validRegisterRequest = [ ...registerPageValidators,  validate('register')];
-export const passwordResetRequest = [ ...passwordResetValidators, validate('resetPassword')];
+export const validLoginRequest    = [ ...loginPageValidators,     validate('./auth/login')];
+export const validRegisterRequest = [ ...registerPageValidators,  validate('./auth/register')];
+export const passwordResetRequest = [ ...passwordResetValidators, validate('./auth/resetPassword')];

@@ -1,5 +1,6 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
+import { BOOK_TYPES } from "../utils/constants";
 
 class Book extends Model{
     public id!: number;
@@ -11,7 +12,6 @@ class Book extends Model{
 
     public author!: number;
 }
-
 
 Book.init(
     {
@@ -33,14 +33,15 @@ Book.init(
             allowNull: false
         },
         type: {
-            type: DataTypes.STRING,
-            // enum or options [ "ebook", "hardcopy", "both" ]
+            type: DataTypes.ENUM(...BOOK_TYPES),
         }
     }, 
     {
         sequelize,
         tableName: "books",
+        timestamps: true,
     }
 );
+
 
 export default Book;

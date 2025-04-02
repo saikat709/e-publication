@@ -3,8 +3,9 @@ import { NextFunction, Response, Request } from "express";
 
 const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
     if ( err ){
-        console.log(err.message);
-        res.status(500).render("404", {
+        return next(err);
+        console.log("Error: ", req.statusCode, req.path, err.message );
+        res.status(500).render("page404", {
             error: err.message,
         });
     }

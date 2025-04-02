@@ -71,13 +71,15 @@ const startServer = async () => {
     console.log("Database connected.");
 
     // Sync all models (Use { force: true } to drop & recreate tables)
-    await sequelize.sync();
+    await sequelize.sync({alter: true});
     console.log("Database synchronized.");
 
     app.listen(3000, () => console.log("Server running on port 3000"));
   } catch (error) {
     console.error("Database connection error:", error);
   }
+
+  console.log(parseInt(process.env.REMEMBER_ME_LIFETIME!));
 };
   
 startServer();

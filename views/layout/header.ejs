@@ -7,9 +7,9 @@
     <link rel="stylesheet" href="/css/bootstrap.min.css">
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="text-white">
+<body class="text-white min-h-100vh d-relative">
     <header>
-        <%- include partials/navbar %>
+        <%- include("partials/navbar") %>
     </header>
     <% if( success_messages.length > 0 ){ %>
         <div class="alert alert-success display-5 px-3 p-1 m-3"> <%= success_messages[0] %> </div>

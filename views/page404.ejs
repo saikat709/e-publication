@@ -1,11 +1,13 @@
 <%- include("layout/header")  %>
 
 <div class="container center p-3">
-    <div class="container-fluid p-2 px-auto mt-5">
+    <div class="container p-2 px-auto mt-5">
         <h2 class="mb-2 text-center text-error"> An Error Occured </h2>
         <p class="text-center display-5 mb-3"> <%= error %></p>
-        <a class="text-center btn btn-primary px-3">  Go to home </p>
+        <div class="text-center">
+            <a href="/" class="btn btn-primary">  Go to home </a>
+        </div>
     </div>
 </div>
 
-<%- include("layout/footer")  %>
+<%- include("layout/footer") %>
