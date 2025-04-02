@@ -1,0 +1,81 @@
+import express from "express";
+import session from "express-session";
+import passport from "passport";
+import flash from "connect-flash";
+import dotenv from "dotenv";
+import path from "path";
+import "./config/passport";
+
+import sequelize from "./config/database";
+import ensureAuthenticated from "./middleware/ensureAuthenticated";
+import errorHandler from "./middleware/errorHandler";
+import getFlashedMessages from "./middleware/getFlashedMessages";
+import ensureIsAdmin from "./middleware/ensureIsAdmin";
+import loggingMiddleware from "./middleware/loggingMiddleware";
+
+dotenv.config();
+
+const app = express();
+app.set("view engine", "ejs");
+app.set("views",[ path.join(__dirname, "../views"),
+    // path.join(__dirname, "../views/layout"), 
+    // path.join(__dirname, "../views/components"),
+    path.join(__dirname, "../views/admin") 
+]);
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
+app.use(express.static(path.join(__dirname, "../public")));
+
+app.use(session({ 
+  secret: "secret", 
+  resave: false, 
+  saveUninitialized: false,
+  cookie: {
+    secure: false
+  }
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+app.use(flash());
+
+app.use(loggingMiddleware);
+app.use(getFlashedMessages);
+app.use((req, res, next)=>{
+  res.locals.user = req.user;
+  next();
+});
+app.use("/", require("./routes/index"));
+app.use("/auth", require("./routes/auth"));
+app.use("/books", 
+  ensureAuthenticated, 
+  require("./routes/books")
+);
+app.use("/admin", 
+  ensureAuthenticated,
+  require("./routes/admin")
+);
+app.use("/dashboard", 
+  ensureAuthenticated, 
+  ensureIsAdmin,
+  require("./routes/dashboard")
+);
+
+app.use(errorHandler);
+
+const startServer = async () => {
+    try {
+      await sequelize.authenticate();
+      console.log("Database connected.");
+  
+      // Sync all models (Use { force: true } to drop & recreate tables)
+      await sequelize.sync();
+      console.log("Database synchronized.");
+
+      app.listen(3000, () => console.log("Server running on port 3000"));
+    } catch (error) {
+      console.error("Database connection error:", error);
+    }
+};
+  
+startServer();

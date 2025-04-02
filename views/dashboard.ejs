@@ -1,0 +1,17 @@
+<%- include('layout/header') %>
+
+
+<div class="d-flex container">
+    <div class="pt-5 p-2">
+        <a href="/dashboard" class="d-block mb-3"> Dashboard </a>
+        <a href="/books" class="d-block mb-3"> Explore-books </a>
+    </div>
+    <div class="container center p-5">
+        <h1 class="underline">Dashboard</h1>
+        <p class="display-4 text-success">Welcome <%= user.name %></p>
+        <a href="/auth/logout">Logout</a>
+    </div>
+    
+</div>
+
+<%- include('layout/footer') %>

@@ -1,0 +1,19 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: linear-gradient(
+        to top right,
+        rgba(17, 18, 18, 0.73),
+        rgba(31, 41, 37, 0.753),
+        rgba(17, 18, 18, 0.73)
+    );
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    backdrop-filter: blur(100);
+    min-height: 100vh;
+}

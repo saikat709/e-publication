@@ -1,0 +1,28 @@
+<%- include("layout/header")  %>
+
+<form action="/auth/login" method="POST" class="container container-fluid margin-top-12">
+    <h2 class="mt-5 mb-2 fw-bold text-primary"> Login to your account </h2>
+    <% if ( error_messages?.length > 0) { %>
+        <div class="alert alert-danger display-5 mb-3">
+            <%= error_messages[0] %>
+        </div>
+    <% } %>
+    <div class="mb-2">
+        <label class="form-label mb-1" aria-label="email">Email</label>
+        <input type="email" required class="input form-control mb-0" name="email"    placeholder="Enter email" value="<%= formData?.email %>"/>
+        <% if ( errors?.email ) { %>
+            <div class="text-warning fw-bold display-5"> <%= errors?.email %> </div>
+        <% } %>
+    </div>
+    <div class="mb-2">
+        <label class="form-label mb-1" aria-label="password">Password</label>
+        <input type="password" required class="input form-control mb-0" minlength="6" name="password" placeholder="Enter password" value="<%= formData?.password %>"/>
+        <% if ( errors?.password ) { %>
+            <div class="text-warning fw-bold display-5"> <%= errors?.password %> </div>
+        <% } %>
+    </div>
+    <button type="submit" class="btn-primary btn mt-2"> Login </button>
+    <p> Do not have any account? <a href="/auth/register" class="link">Register</a></p>
+</form>
+
+<%- include("layout/footer")  %>
