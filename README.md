@@ -30,4 +30,9 @@ npx sequelize-cli db:migrate
 }
 ```
 
+### Generate Webpush-valid keys
+```bash
+npm install --save web-push
+npx web-push generate-vapid-keys --json
+```
 <!-- // npx ts-node src/index.ts -->

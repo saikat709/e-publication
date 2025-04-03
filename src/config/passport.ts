@@ -1,10 +1,10 @@
 import passport, { Profile } from "passport";
 import { Strategy as LocalStrategy, VerifyFunction } from "passport-local";
 import { Strategy as GoogleStrategy, VerifyCallback } from "passport-google-oauth20";
+// import { Strategy as RememberMeStratery } from "passport-remember-me";
 import bcrypt from "bcryptjs";
 
 import User from "../models/User";
-
 
 passport.serializeUser((user: any, done) => done(null, user.id));
 
@@ -13,8 +13,8 @@ passport.deserializeUser(async (id:number, done) => {
     done(null, user);
 });
 
-passport.use(new LocalStrategy(
-    { usernameField: "email" }, async ( email: string, password: string, done: any ) => {
+passport.use(new LocalStrategy( { usernameField: "email" }, 
+    async ( email: string, password: string, done: any ) => {
 
         const user: User | null = await User.findOne({ where: { email } });
         if ( !user ){
@@ -43,5 +43,5 @@ passport.use(new GoogleStrategy({
     done(null, user);
 }));
 
-
-// passport.use(new RememberMeStrategy({})
+// npm i --save-dev @types/passport-remember-me
+// passport.use(new Remem)

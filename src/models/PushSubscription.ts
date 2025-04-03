@@ -1,9 +1,20 @@
 import { DataTypes, Model } from "sequelize";
 import sequelize from "../config/database";
 
+
+const pushSubscriptionFormat = {
+    endpoint: '.....',
+    keys: {
+      auth: '.....',
+      p256dh: '.....'
+    }
+};
+
 class PushSubscription extends Model{
     public id!: number;
-    public token!: string;
+    public endpoint!: string;
+    public auth!: string;
+    public p256dh!: string;
 };
     
 PushSubscription.init({
@@ -13,10 +24,18 @@ PushSubscription.init({
         autoIncrement: true,
         primaryKey: true
     },
-    token: {
+    endpoint: {
         type: DataTypes.STRING,
         allowNull: false,
-    }
+    },
+    auth: {
+        type: DataTypes.STRING,
+        allowNull: false,
+    },
+    p256dh: {
+        type: DataTypes.STRING,
+        allowNull: false,
+    },
 }, {
     sequelize,
     tableName: 'profile',

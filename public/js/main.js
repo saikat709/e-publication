@@ -1,4 +1,5 @@
 async function subscribeUser() {
+    const WEBPUSH_PUBLIC_KEY = "BMjqrL3Pf01xXjhTCs5X7KY_XGMXl24bK7A1U-lJjL33EerYbIxH0gZjNA_I0sbl4TVOrt01sRzG2X6Lyd_qtsk";
     
     if ( !("serviceWorker" in navigator) ){
         console.error("Service worker not supported");
@@ -13,10 +14,10 @@ async function subscribeUser() {
     try {
         const registration = await navigator.serviceWorker.register("/js/sw.js");
         console.log("Service woker registered: ", registration);
-
+        
         const subscription = await registration.pushManager.subscribe({
             userVisibleOnly: true,
-            applicationServerKey: "My_public service key",
+            applicationServerKey: WEBPUSH_PUBLIC_KEY,
         });
         console.log("Push subscriptipon:", subscription);
 

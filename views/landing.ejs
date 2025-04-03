@@ -7,6 +7,14 @@
         <a href="/auth/register" class="btn btn-link d-block"> Get Started </a>
         <a href="/auth/login" class="btn btn-link d-block">Login to yout account </a>
     </div>
+
+
+    <form method="post" action="/push/send">
+        <input name="title">
+        <input name="body">
+        <input type="submit" value="Send" class="btn">
+    </form>
+    
 </div>
 
 <%- include("layout/footer")  %>

@@ -5,6 +5,7 @@ import flash from "connect-flash";
 import dotenv from "dotenv";
 import path from "path";
 import "./config/passport";
+import webpush  from "web-push";
 
 import sequelize from "./config/database";
 import ensureAuthenticated from "./middleware/ensureAuthenticated";
@@ -12,7 +13,6 @@ import errorHandler from "./middleware/errorHandler";
 import getFlashedMessages from "./middleware/getFlashedMessages";
 import ensureIsAdmin from "./middleware/ensureIsAdmin";
 import loggingMiddleware from "./middleware/loggingMiddleware";
-import { REMEMBER_ME_LIFETIME } from "./utils/constants";
 
 dotenv.config();
 
@@ -27,6 +27,12 @@ app.set("views",[ path.join(__dirname, "../views"),
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../public")));
+
+webpush.setVapidDetails(
+  "mailto:saikatislam709@gmail.com", 
+  process.env.WEBPUSH_PUBLIC_VALID_KEY!,
+  process.env.WEBPUSH_PRIVATE_VALID_KEY!,
+);
 
 app.use(session({ 
   secret: "secret", 
@@ -72,13 +78,13 @@ const startServer = async (app : any ) => {
     await sequelize.authenticate();
     console.log("Database connected.");
 
-    // Sync all models (Use { force: true } to drop & recreate tables)
-    // await sequelize.sync({alter: true});
+    // Sync all models Use { force: true } to drop & recreate tables or { alter: true } to update
+    await sequelize.sync({force: true});
     console.log("Database synchronize complete.");
 
     app.listen(3000, () => console.log("Server running on port 3000"));
   } catch ( error: any ) {
-    console.error("Database connection error:", error.message);
+    console.error("Database connection error:", error);
   }
 };
   
