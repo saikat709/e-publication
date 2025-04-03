@@ -2,8 +2,9 @@ import { Request, Response, NextFunction } from "express";
 import { validationResult } from "express-validator";
 import { 
     loginPageValidators, 
+    passwordChangeValidators, 
     passwordResetValidators, 
-    registerPageValidators 
+    registerPageValidators
 } from "./formValidators";
 
 
@@ -27,6 +28,7 @@ const validate = ( viewName: string) => {
     }
 };
 
-export const validLoginRequest    = [ ...loginPageValidators,     validate('./auth/login')];
-export const validRegisterRequest = [ ...registerPageValidators,  validate('./auth/register')];
+export const validLoginRequest = [ ...loginPageValidators, validate('./auth/login')];
+export const validRegisterRequest = [ ...registerPageValidators, validate('./auth/register')];
 export const passwordResetRequest = [ ...passwordResetValidators, validate('./auth/resetPassword')];
+export const passwordChangeRequest = [ ...passwordChangeValidators, validate('./auth/changePassword')];

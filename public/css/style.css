@@ -4,11 +4,15 @@
     box-sizing: border-box;
 }
 
+:root{
+    --bs-layer-color: #474403e7;
+}
+
 body{
     background: linear-gradient(
         to top right,
-        rgba(17, 18, 18, 0.73),
-        rgba(31, 41, 37, 0.753),
+        rgba(157, 180, 181, 0.822),
+        rgba(98, 100, 99, 0.853),
         rgba(17, 18, 18, 0.73)
     );
     background-size: cover;
@@ -16,4 +20,5 @@ body{
     background-position: center;
     backdrop-filter: blur(100);
     min-height: 100vh;
+    background-color: var(--bs-layer-color);
 }

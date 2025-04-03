@@ -7,39 +7,39 @@
             <div class="mb-2">
                 <label class="form-label mb-1" aria-label="name">Name</label>
                 <input required type="text" name="name" class="input form-control" placeholder="Enter name" value="<%= formData?.name %>"/>
-                <% if ( errors.name ) { %>
-                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors.name %> </div>
+                <% if ( errors?.name ) { %>
+                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors?.name %> </div>
                 <% } %>
             </div>
 
             <div>
                 <label class="form-label mb-1" aria-label="email">Email</label>
                 <input required type="email" name="email" class="input form-control mb-2" placeholder="Enter email" value="<%= formData?.email %>"/>
-                <% if ( errors.email ) { %>
-                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors.email %> </div>
+                <% if ( errors?.email ) { %>
+                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors?.email %> </div>
                 <% } %>
             </div>
             
             <div>
                 <label class="form-label mb-1" aria-label="password">Password</label>
                 <input required type="password" name="password" class="input form-control mb-2" placeholder="Enter password" value="<%= formData?.password %>"/>
-                <% if ( errors.password ) { %>
-                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors.password %> </div>
+                <% if ( errors?.password ) { %>
+                    <div class="text-warning fw-bold display-5 mt-0"> <%= errors?.password %> </div>
                 <% } %>
             </div>
             <div>
                 <label class="form-label mb-1" aria-label="confirm-password">Re-enter Password</label>
                 <input required type="password" name="confirmPassword" class="input form-control mb-2" placeholder="Confirm password" value="<%= formData?.confirmPassword %>"/>
-                <% if ( errors.confirmPassword ) { %>
-                    <div class="text-warning fw-bold display-5 mt-0"><%= errors.confirmPassword %></div>
+                <% if ( errors?.confirmPassword ) { %>
+                    <div class="text-warning fw-bold display-5 mt-0"><%= errors?.confirmPassword %></div>
                 <% } %>
             </div>
 
             <input type="submit" value="Register" class="btn btn-primary mb-2 mt-2"/>
 
             <% if ( error_messages.length > 0) { %>
-                <div class="list-item alert alert-danger display-1">
-                    <%=error_messages[0]?.msg %>
+                <div class="list-item alert alert-danger display-5">
+                    <%= error_messages[0] %>
                 </div>
             <% } %>
         </form>

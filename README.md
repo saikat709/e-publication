@@ -1,8 +1,11 @@
-## Commands Used in Project Setup
+## # Commands Used in Project Setup
 ```bash
 npm install express ejs express-session sequelize pg pg-hstore passport passport-local passport-google-oauth20 bcryptjs dotenv connect-flash express-validator
 
 npm install --save-dev typescript ts-node nodemon @types/node @types/express @types/bcryptjs @types/passport @types/passport-local @types/passport-google-oauth20 @types/express-session @types/connect-flash
+
+// or
+// npm install
 
 // setup typescript
 npx tsc --init
@@ -16,8 +19,7 @@ npx sequelize-cli db:migrate
 
 ```
 
-
-### tsconfig.json
+### # tsconfig.json
 ```json
 {
   "compilerOptions": {
@@ -28,6 +30,18 @@ npx sequelize-cli db:migrate
     "strict": true
   }
 }
+```
+
+## # Environment Variables ( .env file )
+```env
+GOOGLE_CLIENT_ID=<your google auth client>
+GOOGLE_CLIENT_SECRET=<your google auth client secret>
+WEBPUSH_PUBLIC_VALID_KEY=<webpush public key>
+WEBPUSH_PRIVATE_VALID_KEY=<webpush pruvate key>
+DB_NAME=epublication
+DB_USER=saikat
+DB_PASS=saikat_password
+SESSION_SECRET=session_secret_here_ewudhweihd9we
 ```
 
 ### Generate Webpush-valid keys

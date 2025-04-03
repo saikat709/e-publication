@@ -4,6 +4,7 @@
 - [*] solve the model assoiation error while relation
 - [ ] solve enum default value error
 - [*] Connection error: syntax error at or near "SERIAL". solve: use INTEGER
+- [ ] TypeError: Cannot set properties of undefined (setting 'user')
 - [*] webpush backend code
 - [*] add passpost-remember-me. note: requires cookie-parser
 - [ ] add nodemailer with gmail service

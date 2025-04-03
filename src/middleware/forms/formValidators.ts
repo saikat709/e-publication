@@ -17,8 +17,18 @@ export const registerPageValidators = [
     }),
 ];
 
-export const passwordResetValidators = [
+export const passwordChangeValidators = [
     body("oldPassword").notEmpty().isLength({min:6}).withMessage("Must enter old password"),
+    body("newPassword").notEmpty().isLength({min:6}).withMessage("Enter a not empty passsword of atleast 6 characters"),
+    body("newPasswordConfirm").notEmpty().custom((value, { req }) => {
+        if ( value !== req.body.password ){
+            throw new Error("Passwords did not match");
+        }
+        return true;
+    })
+];
+
+export const passwordResetValidators = [
     body("newPassword").notEmpty().isLength({min:6}).withMessage("Enter a not empty passsword of atleast 6 characters"),
     body("newPasswordConfirm").notEmpty().custom((value, { req }) => {
         if ( value !== req.body.password ){

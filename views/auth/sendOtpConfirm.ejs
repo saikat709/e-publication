@@ -2,7 +2,10 @@
 
 <div class="container m-5">
     <h1 class="text-center mb-2"> Forget password? </h1>
-    <h3 class="text-center mb-4"> We will send a OTP to your email: <%= user?.email?.substr(0, 3) %> </h1>
+    <h3 class="text-center mb-4"> We will send a OTP to your email: <span class="text-primary"> 
+            <%= user?.email?.substr(0, 3) + "*".repeat(user?.email?.length-2)  %>
+        </span>
+    </h3>
     <div class="text-center">
         <form action="/auth/send-otp" method="post">
             <button type="submit" class="btn btn-primary text-center">Send OTP</button>

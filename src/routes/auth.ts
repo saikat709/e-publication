@@ -1,8 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import passport from 'passport';
-import { validLoginRequest, validRegisterRequest } from '../middleware/forms/validateForms';
-import User   from '../models/User';
-import bcrypt from 'bcryptjs';
+import { passwordResetRequest, validLoginRequest, validRegisterRequest } from '../middleware/forms/validateForms';
 import ensureAuthenticated from '../middleware/ensureAuthenticated';
 import handleRegister from './hanldeRequets/handleRegister';
 import { rememberMeLogin, rememberMeLogout } from '../utils/rememberMe';
@@ -43,7 +41,7 @@ router.post("/login", validLoginRequest, passport.authenticate("local", {
             res.redirect("/dashboard");
         } else{
             res = await rememberMeLogin(req, res);
-            res.redirect("dashboard");
+            res.redirect("/dashboard");
         }
     }
 );
@@ -65,9 +63,10 @@ router.get("/google/callback", passport.authenticate("google", {
 
 router.get("/logout", async (req: Request, res: Response) => {
     if ( req.isAuthenticated() ){
-        res = await rememberMeLogout(req, res);
+        await rememberMeLogout(req, res, '/');
+    } else {
+        res.redirect('/');
     }
-    res.redirect('/');
 });
 
 
@@ -77,31 +76,46 @@ router.get("/forget-password", ensureAuthenticated, (req, res) => {
 
 
 router.post("/send-otp", ensureAuthenticated, (req, res) => {
-    // TODO: Send OTP
+    if ( !req.session.isOTPSent ){
+        // TODO: Send OTP
+        req.session.isOTPSent = true;
+    }
+    console.log(req.session.isOTPSent);
     res.render("./auth/otp", {
-        error: null,
+        error: req.flash("otp-error")[0],
+        formData: req.flash("formData")[0],
     });
 });
 
 
-router.post("verify-otp", ensureAuthenticated, (req, res)=>{
+router.post("/verify-otp", ensureAuthenticated, (req, res) => {
+    if ( !req.session.isOTPSent ){
+        res.render("./page404", { error: "Page not accessible"} );
+    }
     const { otp } = req.body;
-    // is otp is verified
-    res.render("./auth/resetPassword", {
-        errors: {},
-        formData: req.body,
-    });
-    // else 
-    res.redirect('/auth/send-otp')
+    // if otp is verified
+    if ( otp && parseInt(otp) === 1000 ){
+        res.render("./auth/resetPassword", {
+            errors: {},
+            formData: req.body,
+        });
+    } else {
+        res.render("./auth/otp", {
+            error:"OTP did not match",
+            formData: req.body,
+        });
+    }
 });
 
+router.post("/reset-password", ensureAuthenticated, passwordResetRequest, 
+    ( req: Request, res: Response ) => {
+        res.render("./auth/resetPassword", {
+            errors: {},
+            formData: req.body,
+        });
+    }
+);
 
-router.post("/reset", ensureAuthenticated, (req, res) => {
-    res.render("./auth/resetPassword", {
-        errors: {},
-        formData: req.body,
-    });
-});
 
 // export default router;
 module.exports = router;

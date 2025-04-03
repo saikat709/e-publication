@@ -1,14 +1,17 @@
 <%- include("layout/header")  %>
     <div class="container-lg m-5">
-        <form class="form" action="/auth/verify-otp" method="post">
-            <h2 class="text-center mb-1">OTP Confirmation</h2>
-            <h4 class="text-center mb-3">Please check your email for the otp.</h3>
+        <form class="form container col-6 mx-auto" action="/auth/verify-otp" method="post">
+            <h2 class="text-center mb-1"> OTP Confirmation </h2>
+            <h4 class="text-center mb-3"> Please check your email for the otp. </h3>
             <div class="text-center mb-3">
-                <input type="number" minlength="4" maxlength="4" min="1000" max="9999" name="otp" class="form-control input col-3 mx-auto" placeholder="Enter otp">
+                <input type="number" name="otp" minlength="4" maxlength="4" min="1000" max="9999" name="otp" class="form-control input col-3 mx-auto" placeholder="Enter otp" value="<%= formData?.otp %>">
             </div>
-            <div class="text-center">
-                <button class="form-control btn btn-primary col-3"> Submit </button>
+            <div class="text-center mb-3 mx-auto">
+                <button class="form-control btn btn-primary col-3 max-auto"> Submit </button>
             </div>
+            <% if ( error ){ %>
+                <div class="alert alert-danger display-5 col-4 mx-auto"> <%= error %></div>
+            <% } %>
         </form>
     </div>
 
