@@ -1,10 +1,11 @@
-import passport, { Profile } from "passport";
+import passport, { DoneCallback, Profile, use } from "passport";
 import { Strategy as LocalStrategy, VerifyFunction } from "passport-local";
 import { Strategy as GoogleStrategy, VerifyCallback } from "passport-google-oauth20";
-// import { Strategy as RememberMeStratery } from "passport-remember-me";
+import { Strategy as RememberMeStratery } from "passport-remember-me";
 import bcrypt from "bcryptjs";
 
 import User from "../models/User";
+import RememberMe from "../models/RememberMe";
 
 passport.serializeUser((user: any, done) => done(null, user.id));
 
@@ -43,5 +44,23 @@ passport.use(new GoogleStrategy({
     done(null, user);
 }));
 
-// npm i --save-dev @types/passport-remember-me
-// passport.use(new Remem)
+
+const verifyUserToken = async (token: string, done: DoneCallback) => {
+    const tokenIns = await RememberMe.findOne({
+        where: { token },
+        include: {
+            model: User,
+            as: "user",
+        }
+    });
+    const user = (tokenIns as any)?.user;
+    if ( user ){
+        return done(null, user);
+    } else {
+        return done(null, false);
+    }
+};
+
+passport.use(new RememberMeStratery( verifyUserToken, async (err, token) =>{
+    console.log("Passport issue", err.message);
+} ));

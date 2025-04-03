@@ -12,10 +12,12 @@
     "test": "echo \"Error: no test specified. PLease specify tests and command.\" && exit 1"
   },
   "dependencies": {
+    "@types/cookie-parser": "^1.4.8",
     "@types/pg": "^8.11.11",
     "@types/sequelize": "^4.28.20",
     "bcryptjs": "^3.0.2",
     "connect-flash": "^0.1.1",
+    "cookie-parser": "^1.4.7",
     "dotenv": "^16.4.7",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
@@ -39,6 +41,7 @@
     "@types/passport": "^1.0.17",
     "@types/passport-google-oauth20": "^2.0.16",
     "@types/passport-local": "^1.0.38",
+    "@types/passport-remember-me": "^0.0.3",
     "@types/web-push": "^3.6.4",
     "nodemon": "^3.1.9",
     "ts-node": "^10.9.2",

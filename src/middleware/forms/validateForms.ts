@@ -10,8 +10,7 @@ import {
 const validate = ( viewName: string) => {
     return ( req: Request, res: Response, next: NextFunction ) => {
         const errs = validationResult(req);
-        // console.log("Inside validator:", req.body, errs.array());
-        
+        req.flash("formData", req.body);
         if ( !errs.isEmpty() ) {
             const formData = req.body;
             let errors = {};

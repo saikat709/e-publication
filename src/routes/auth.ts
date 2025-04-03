@@ -21,13 +21,13 @@ router.post("/register", validRegisterRequest, handleRegister );
 
 
 router.get("/login",( req: Request, res: Response )=>{
-    if ( !req.isAuthenticated() ){
-        return res.render("./auth/login", { formData: {}, errors: {} });
+    if ( req.isAuthenticated() ){
+        return res.render(req.originalUrl);
     }
     const formData = req.flash("formData");
     res.render("./auth/login", { 
         formData: formData?.length > 0 ? formData[0] : req.body, 
-        errors: {} 
+        errors: { } 
     });
 });
 
@@ -36,10 +36,10 @@ router.post("/login", validLoginRequest, passport.authenticate("local", {
     // successRedirect: "/auth/login-success",
     failureRedirect: "/auth/login",
     failureFlash: true, 
-}), async ( req: Request, res: Response ) => {    
+}), async ( req: Request, res: Response ) => {
         req.flash("formData", req.body);
         req.flash("success", "Successfully logged in");
-        if ( !req.body.remember_me ){
+        if ( !req.body?.rememberMe ){
             res.redirect("/dashboard");
         } else{
             res = await rememberMeLogin(req, res);
@@ -49,33 +49,34 @@ router.post("/login", validLoginRequest, passport.authenticate("local", {
 );
 
 router.post("/google", passport.authenticate("google", { 
-    scope: ["profile", "email"]
+    scope: [ "profile", "email" ]
 }));
-
 
 router.get("/google/callback", passport.authenticate("google", {
     // successRedirect: "/dashboard",
     failureRedirect: "/",
     failureFlash: true,
-}),( req: Request, res: Response, next: NextFunction ) => {
+}), async ( req: Request, res: Response, next: NextFunction ) => {
     req.flash("success", "Successfully logged in");
+    res = await rememberMeLogin(req, res);
     return res.redirect("/dashboard");
 });
 
 
 router.get("/logout", async (req: Request, res: Response) => {
-    res = await rememberMeLogout(req, res);
+    if ( req.isAuthenticated() ){
+        res = await rememberMeLogout(req, res);
+    }
     res.redirect('/');
 });
 
 
-router.get("/forget-password", /* ensureAuthenticated,*/ (req, res) => {
-    console.log("REACHED HERE>>>>");
+router.get("/forget-password", ensureAuthenticated, (req, res) => {
     res.render("./auth/sendOtpConfirm");
 });
 
 
-router.post("/send-otp", /* ensureAuthenticated, */ (req, res) => {
+router.post("/send-otp", ensureAuthenticated, (req, res) => {
     // TODO: Send OTP
     res.render("./auth/otp", {
         error: null,

@@ -13,6 +13,8 @@ import errorHandler from "./middleware/errorHandler";
 import getFlashedMessages from "./middleware/getFlashedMessages";
 import ensureIsAdmin from "./middleware/ensureIsAdmin";
 import loggingMiddleware from "./middleware/loggingMiddleware";
+import { Sequelize } from "sequelize";
+import cookieParser from "cookie-parser";
 
 dotenv.config();
 
@@ -23,28 +25,27 @@ app.set("views",[ path.join(__dirname, "../views"),
     // path.join(__dirname, "../views/components"),
     path.join(__dirname, "../views/admin") 
 ]);
-
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "../public")));
+app.use(session(
+  { 
+    secret: "secret", 
+    resave: false, 
+    saveUninitialized: false,
+    cookie: { secure: false }
+  }
+));
+app.use(cookieParser());
+app.use(passport.initialize());
+app.use(passport.session());
+app.use(flash());
 
 webpush.setVapidDetails(
   "mailto:saikatislam709@gmail.com", 
   process.env.WEBPUSH_PUBLIC_VALID_KEY!,
   process.env.WEBPUSH_PRIVATE_VALID_KEY!,
 );
-
-app.use(session({ 
-  secret: "secret", 
-  resave: false, 
-  saveUninitialized: false,
-  cookie: {
-    secure: false
-  }
-}));
-app.use(passport.initialize());
-app.use(passport.session());
-app.use(flash());
 
 app.use(loggingMiddleware);
 app.use(getFlashedMessages);
@@ -53,6 +54,7 @@ app.use((req, res, next)=>{
   res.locals.path = req.path;
   next();
 });
+app.use(passport.authenticate("remember-me"));
 
 app.use("/", require("./routes/index"));
 app.use("/auth", require("./routes/auth"));
@@ -70,22 +72,26 @@ app.use("/dashboard",
   require("./routes/dashboard")
 );
 app.use("/push", require("./routes/push"));
+app.use((req, res, next)=>{
+  res.status(404).render("page404", {
+    error: "Page not found."
+  });
+});
 
-app.use(errorHandler);
+// app.use(errorHandler);
 
-const startServer = async (app : any ) => {
+const startServer = async (app : any, sequelize: Sequelize ) => {
   try {
     await sequelize.authenticate();
     console.log("Database connected.");
 
     // Sync all models Use { force: true } to drop & recreate tables or { alter: true } to update
-    await sequelize.sync({force: true});
+    await sequelize.sync({alter: true});
     console.log("Database synchronize complete.");
 
     app.listen(3000, () => console.log("Server running on port 3000"));
   } catch ( error: any ) {
     console.error("Database connection error:", error);
   }
-};
-  
-startServer(app);
+};  
+startServer(app, sequelize);

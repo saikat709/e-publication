@@ -19,7 +19,7 @@ class PushSubscription extends Model{
     
 PushSubscription.init({
     id: {
-        type: DataTypes.NUMBER,
+        type: DataTypes.INTEGER,   // must be INTEGER
         allowNull: false,
         autoIncrement: true,
         primaryKey: true
@@ -38,10 +38,10 @@ PushSubscription.init({
     },
 }, {
     sequelize,
-    tableName: 'profile',
+    tableName: 'push_subscription',
     timestamps: true,
 });
 
 export default PushSubscription;
 
-//  or sequalize.init({ })
+//  or, sequalize.init({ })

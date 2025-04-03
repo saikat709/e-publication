@@ -61,3 +61,7 @@ sudo -u postgres psql
 --  You are not connected to mydb 
 GRANT ALL ON SCHEMA public TO saikat;
 ```
+
+
+## Flashing
+Passport authentication failure/success direct make a GET request, thus request.body becores empty. So need to get the body before the auth ( in validation ) or add a success method removing successUrl or maybe a failure method ( could not add this one ).

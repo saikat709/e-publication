@@ -8,8 +8,7 @@ class Profile extends Model{
 
 Profile.init({
     id: {
-        type: DataTypes.NUMBER,
-        allowNull: false,
+        type: DataTypes.INTEGER,
         autoIncrement: true,
         primaryKey: true
     }

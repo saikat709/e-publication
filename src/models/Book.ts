@@ -16,7 +16,7 @@ class Book extends Model{
 Book.init(
     {
         id: {
-            type: DataTypes.NUMBER,
+            type: DataTypes.INTEGER,
             autoIncrement: true,
             allowNull: false
         },

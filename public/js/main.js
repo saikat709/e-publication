@@ -38,5 +38,5 @@ async function subscribeUser() {
 }
 
 window.addEventListener("load", () => {
-    subscribeUser();
+    // subscribeUser();
 });

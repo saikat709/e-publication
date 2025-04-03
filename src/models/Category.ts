@@ -10,7 +10,7 @@ class Category extends Model{
 
 Category.init({
     id: {
-        type: DataTypes.NUMBER,
+        type: DataTypes.INTEGER,
         autoIncrement: true,
         allowNull: false,
         primaryKey: true

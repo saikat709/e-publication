@@ -9,7 +9,7 @@ class RememberMe extends Model{
     
 RememberMe.init({
     id: {
-        type: DataTypes.NUMBER,
+        type: DataTypes.INTEGER,
         allowNull: false,
         autoIncrement: true,
         primaryKey: true
@@ -20,7 +20,7 @@ RememberMe.init({
     }
 }, {
     sequelize,
-    tableName: 'profile',
+    tableName: 'remember_me',
     timestamps: true,
 });
 
