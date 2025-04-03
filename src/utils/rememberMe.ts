@@ -2,8 +2,7 @@ import crypto from 'crypto';
 import RememberMe from '../models/RememberMe';
 import e, { Request, Response } from 'express';
 import User from '../models/User';
-import { REMEMBER_ME } from './constants';
-import { error } from 'console';
+import { REMEMBER_ME, REMEMBER_ME_LIFETIME } from './constants';
 
 
 const generateRememberMeToken = async (userId : number) => {
@@ -31,7 +30,7 @@ export const rememberMeLogin = async ( req: Request, res: Response ) => {
     res.cookie(REMEMBER_ME, token, {
         path: "/",
         httpOnly: true,
-        maxAge: 30 * 24 * 60 * 60 * 1000,  // mili
+        maxAge: REMEMBER_ME_LIFETIME,
     });
     return res;
 };

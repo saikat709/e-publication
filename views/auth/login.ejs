@@ -21,6 +21,10 @@
             <div class="text-warning fw-bold display-5"> <%= errors?.password %> </div>
         <% } %>
     </div>
+    <div class="d-flex align-center">
+        <input type="checkbox" name="rememberMe" class="input checkbox mr-3" checked>
+        <p>Remember me for 30 days</p>
+    </div>
     <button type="submit" class="btn-primary btn mt-2"> Login </button>
     <p> Do not have any account? <a href="/auth/register" class="link">Register</a></p>
 </form>

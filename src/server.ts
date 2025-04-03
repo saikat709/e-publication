@@ -12,6 +12,7 @@ import errorHandler from "./middleware/errorHandler";
 import getFlashedMessages from "./middleware/getFlashedMessages";
 import ensureIsAdmin from "./middleware/ensureIsAdmin";
 import loggingMiddleware from "./middleware/loggingMiddleware";
+import { REMEMBER_ME_LIFETIME } from "./utils/constants";
 
 dotenv.config();
 
@@ -46,6 +47,7 @@ app.use((req, res, next)=>{
   res.locals.path = req.path;
   next();
 });
+
 app.use("/", require("./routes/index"));
 app.use("/auth", require("./routes/auth"));
 app.use("/books", 
@@ -65,21 +67,19 @@ app.use("/push", require("./routes/push"));
 
 app.use(errorHandler);
 
-const startServer = async () => {
+const startServer = async (app : any ) => {
   try {
     await sequelize.authenticate();
     console.log("Database connected.");
 
     // Sync all models (Use { force: true } to drop & recreate tables)
-    await sequelize.sync({alter: true});
-    console.log("Database synchronized.");
+    // await sequelize.sync({alter: true});
+    console.log("Database synchronize complete.");
 
     app.listen(3000, () => console.log("Server running on port 3000"));
-  } catch (error) {
-    console.error("Database connection error:", error);
+  } catch ( error: any ) {
+    console.error("Database connection error:", error.message);
   }
-
-  console.log(parseInt(process.env.REMEMBER_ME_LIFETIME!));
 };
   
-startServer();
+startServer(app);

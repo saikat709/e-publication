@@ -7,6 +7,7 @@ async function subscribeUser() {
 
     if ( !("PushManager" in window )){
         console.error("PushManager not supported.");
+        return;
     }
 
     try {

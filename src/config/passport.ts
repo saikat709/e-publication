@@ -42,3 +42,6 @@ passport.use(new GoogleStrategy({
     }
     done(null, user);
 }));
+
+
+// passport.use(new RememberMeStrategy({})

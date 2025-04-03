@@ -3,7 +3,6 @@ import sequelize from "../config/database";
 import { CATEGORIES } from "../utils/constants";
 import Book from "./Book";
 
-
 class Category extends Model{
     public id!: number;
     public name!: string;
@@ -25,7 +24,6 @@ Category.init({
     tableName: "category",
     timestamps: true,
 });
-
 
 Category.hasMany(Book, {
     foreignKey: "categoryId",
