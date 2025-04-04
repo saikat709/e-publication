@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from 'express';
 import passport from 'passport';
-import { passwordResetRequest, validLoginRequest, validRegisterRequest } from '../middleware/forms/validateForms';
+import { passwordResetRequest, validLoginRequest, validRegisterRequest } from '../forms/validateForms';
 import ensureAuthenticated from '../middleware/ensureAuthenticated';
 import handleRegister from './hanldeRequets/handleRegister';
 import { rememberMeLogin, rememberMeLogout } from '../utils/rememberMe';
@@ -17,7 +17,6 @@ router.get("/register", (req, res) => {
 
 router.post("/register", validRegisterRequest, handleRegister );
 
-
 router.get("/login",( req: Request, res: Response )=>{
     if ( req.isAuthenticated() ){
         return res.render(req.originalUrl);
@@ -28,7 +27,6 @@ router.get("/login",( req: Request, res: Response )=>{
         errors: { } 
     });
 });
-
 
 router.post("/login", validLoginRequest, passport.authenticate("local", {
     // successRedirect: "/auth/login-success",
@@ -60,7 +58,6 @@ router.get("/google/callback", passport.authenticate("google", {
     return res.redirect("/dashboard");
 });
 
-
 router.get("/logout", async (req: Request, res: Response) => {
     if ( req.isAuthenticated() ){
         await rememberMeLogout(req, res, '/');
@@ -69,11 +66,16 @@ router.get("/logout", async (req: Request, res: Response) => {
     }
 });
 
-
-router.get("/forget-password", ensureAuthenticated, (req, res) => {
+router.get("/forgot-password", (req, res) => {
     res.render("./auth/sendOtpConfirm");
 });
 
+router.get("/change-password", ensureAuthenticated, (req, res)=>{
+    res.render("./auth/changePassword", {
+        errors: {},
+        formData: {},
+    });
+});
 
 router.post("/send-otp", ensureAuthenticated, (req, res) => {
     if ( !req.session.isOTPSent ){

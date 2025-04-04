@@ -31,12 +31,13 @@ export const rememberMeLogout =  async ( req: Request, res: Response, targetPath
     const savedToken = await RememberMe.findOne({ where: { userId } });
     await savedToken?.destroy();
     res.clearCookie(REMEMBER_ME);
+    
     req.logOut((err) => {
-        return res.status(500).render("page404", {
+        if ( err ) return res.status(500).render("page404", {
             error: err,
         });
+        return res.redirect(targetPath);
     });
-    return res.redirect(targetPath);
 };
 
 
