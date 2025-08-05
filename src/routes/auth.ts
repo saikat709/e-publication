@@ -109,6 +109,7 @@ router.post("/verify-otp", ensureAuthenticated, (req, res) => {
     }
 });
 
+
 router.post("/reset-password", ensureAuthenticated, passwordResetRequest, 
     ( req: Request, res: Response ) => {
         res.render("./auth/resetPassword", {
